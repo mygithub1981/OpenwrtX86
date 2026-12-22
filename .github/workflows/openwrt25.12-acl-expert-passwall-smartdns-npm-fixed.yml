@@ -530,8 +530,7 @@ jobs:
         echo "检查最终固件 manifest 是否包含目标插件："
         # OpenWrt 25.12 的固件清单位于 bin/targets/<target>/<subtarget>/，
         # packages/Packages.manifest 是软件包仓库索引，不能用于验证固件内置包。
-        MANIFEST="$(find bin/targets -maxdepth 3 -type f -name '*.manifest' \\
-          ! -path '*/packages/*' | sort | head -n 1)"
+        MANIFEST="$(find bin/targets -maxdepth 3 -type f -name '*.manifest' ! -path '*/packages/*' | sort | head -n 1)"
         if [ -z "$MANIFEST" ]; then
           echo "❌ 未找到 manifest 文件，无法确认固件包清单"
           exit 1
